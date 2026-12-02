@@ -59,6 +59,28 @@ Ask, for example:
 
 Or invoke it directly with `/test-smells`.
 
+## Test Evaluator (branch coverage + test-quality scorecard)
+
+**`test-evaluator`** measures **branch coverage** with your ecosystem's native tool and scores your tests against five questions:
+
+1. Does it test behavior through a **public interface**, rather than internal details?
+2. If I **deliberately break** the code it covers, does it fail with a **clear message**? The skill checks this by breaking the code in an isolated git worktree and reading the actual failure output.
+3. Is it **readable as documentation**, with a clear Arrange/Act/Assert structure?
+4. Is it **FIRST**: Fast, Isolated, Repeatable, Self-validating, Timely?
+5. Does it cover **boundaries and error paths**, not just the happy path?
+
+Each criterion is rated **Strong / Adequate / Weak / Failing** with evidence at `file:line`. Uncovered branches are translated into behaviors ("`withdraw` above the balance is never tested"). The report lists the break probes, which ones were caught and the message each produced, and prioritized fixes. Coverage tools run ephemerally where possible. Where an ecosystem has no branch coverage (e.g. Go), the skill falls back to a static branch inventory labeled *estimated*. Your source is never left modified.
+
+Ask, for example:
+
+- "Evaluate the tests for `src/orders`"
+- "What's our branch coverage, and are these tests actually good?"
+- "Are my new tests FIRST?"
+
+Or invoke it directly with `/test-evaluator`.
+
+For an exhaustive measurement of criterion 2, use `x-men-tester`. For a deeper review of test design problems, use `test-smells`.
+
 ## What's inside
 
 ```
@@ -74,6 +96,10 @@ skills/test-smells/
   SKILL.md                    # review workflow, severity and report format
   references/smells.md        # every smell and cause: signals in code, when NOT to flag, remedy
   references/patterns.md      # remedy patterns and test-automation principles
+skills/test-evaluator/
+  SKILL.md                    # coverage + five-criteria evaluation workflow, break probes, scorecard format
+  references/rubric.md        # what each criterion checks and what earns Strong/Adequate/Weak/Failing
+  references/coverage-tools.md# branch-coverage commands per ecosystem and how to read their output
 evals/                        # eval cases for `claude plugin eval`
 ```
 
