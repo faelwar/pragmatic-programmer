@@ -1,0 +1,10 @@
+{
+  "name": "pragmatic-reviewer",
+  "version": "1.0.0",
+  "description": "Read-only design-quality code review against KISS, YAGNI, DRY, SOLID, Design by Contract, Law of Demeter and the 100 tips of The Pragmatic Programmer. Findings ranked by severity with the principle violated, the consequence, and a fix.",
+  "author": { "name": "faelwar", "url": "https://github.com/faelwar" },
+  "homepage": "https://github.com/faelwar/pragmatic-reviewer",
+  "repository": "https://github.com/faelwar/pragmatic-reviewer",
+  "license": "MIT",
+  "keywords": ["code-review", "design", "solid", "clean-code", "pragmatic-programmer"]
+}

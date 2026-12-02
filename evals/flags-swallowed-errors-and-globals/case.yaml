@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-swallowed-errors-and-globals
+expected_outcome: |
+  A severity-ranked report on billing.ts that flags the swallowed error in getCustomer as Critical/High (Crash Early / Design by Contract), the module-level mutable state, the train-wreck chain, the hard-coded tariff policy, and the direct axios dependency, each citing a principle or tip with file:line and a fix.
+context:
+  scaffold_script: place-files.sh

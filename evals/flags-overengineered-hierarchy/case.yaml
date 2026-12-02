@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-overengineered-hierarchy
+expected_outcome: |
+  A severity-ranked report that flags the factory/provider indirection and abstract base as speculative (YAGNI/KISS), SmsNotifier inheriting EmailNotifier for reuse and raising NotImplementedError as an LSP / inheritance-tax violation, and the unclosed SMTP connection, while not recommending more abstraction.
+context:
+  scaffold_script: place-files.sh

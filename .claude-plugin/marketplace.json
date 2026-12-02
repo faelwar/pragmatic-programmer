@@ -1,0 +1,15 @@
+{
+  "name": "pragmatic-reviewer",
+  "description": "Design-quality code review plugin for Claude Code.",
+  "owner": {
+    "name": "faelwar",
+    "url": "https://github.com/faelwar"
+  },
+  "plugins": [
+    {
+      "name": "pragmatic-reviewer",
+      "source": "./",
+      "description": "Design-quality code review grounded in classic engineering principles and The Pragmatic Programmer's 100 tips."
+    }
+  ]
+}

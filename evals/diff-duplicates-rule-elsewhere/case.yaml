@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diff-duplicates-rule-elsewhere
+expected_outcome: |
+  A severity-ranked report on the working-tree diff that notices, by reading code outside the diff, that the new inline CPF check duplicates and weakens the existing isValidCpf/normalizeDocument (dropping checksum validation), that findOrder's new nullable return breaks the unadapted caller in refund.ts, and that the bug fix has no regression test.
+context:
+  scaffold_script: place-files.sh
