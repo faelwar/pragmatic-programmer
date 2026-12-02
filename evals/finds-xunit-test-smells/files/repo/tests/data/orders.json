@@ -1,0 +1,4 @@
+[
+  {"customer": "acme", "lines": [[10, 2], [5, 1]], "expected_total": 30.0},
+  {"customer": "globex", "lines": [[100, 1]], "expected_total": 120.0}
+]

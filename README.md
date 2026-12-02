@@ -41,6 +41,46 @@ Ask, for example:
 
 Or invoke it directly with `/x-men-tester`.
 
+## Test Smells (xUnit Test Patterns)
+
+**`test-smells`** is a read-only review of your **test code** against the test smells catalogued in *xUnit Test Patterns: Refactoring Test Code* (Gerard Meszaros, Addison-Wesley, 2007):
+
+- **Code smells:** Obscure Test, Conditional Test Logic, Hard-to-Test Code, Test Code Duplication, Test Logic in Production
+- **Behavior smells:** Assertion Roulette, Erratic Test, Fragile Test, Frequent Debugging, Manual Intervention, Slow Tests
+- **Project smells:** Buggy Tests, Developers Not Writing Tests, High Test Maintenance Cost, Production Bugs
+
+Each finding names the smell **and its cause** (e.g. *Obscure Test — Mystery Guest*, *Erratic Test — Interacting Tests*), because the fix depends on the cause. Findings are ranked Critical to Low, with a `file:line`, the consequence, and the book's pattern that removes the smell (Fresh Fixture, Creation Method, Custom Assertion, Humble Object, …). Behavior smells are inferred from the code. When running the suite is cheap, it can also run it twice in random order and time it, to confirm them.
+
+Ask, for example:
+
+- "Find test smells in `tests/billing`"
+- "Why are our tests so fragile?"
+- "Review the tests in my changes against xUnit Test Patterns"
+
+Or invoke it directly with `/test-smells`.
+
+## Test Evaluator (branch coverage + test-quality scorecard)
+
+**`test-evaluator`** measures **branch coverage** with your ecosystem's native tool and scores your tests against five questions:
+
+1. Does it test behavior through a **public interface**, rather than internal details?
+2. If I **deliberately break** the code it covers, does it fail with a **clear message**? The skill checks this by breaking the code in an isolated git worktree and reading the actual failure output.
+3. Is it **readable as documentation**, with a clear Arrange/Act/Assert structure?
+4. Is it **FIRST**: Fast, Isolated, Repeatable, Self-validating, Timely?
+5. Does it cover **boundaries and error paths**, not just the happy path?
+
+Each criterion is rated **Strong / Adequate / Weak / Failing** with evidence at `file:line`. Uncovered branches are translated into behaviors ("`withdraw` above the balance is never tested"). The report lists the break probes, which ones were caught and the message each produced, and prioritized fixes. Coverage tools run ephemerally where possible. Where an ecosystem has no branch coverage (e.g. Go), the skill falls back to a static branch inventory labeled *estimated*. Your source is never left modified.
+
+Ask, for example:
+
+- "Evaluate the tests for `src/orders`"
+- "What's our branch coverage, and are these tests actually good?"
+- "Are my new tests FIRST?"
+
+Or invoke it directly with `/test-evaluator`.
+
+For an exhaustive measurement of criterion 2, use `x-men-tester`. For a deeper review of test design problems, use `test-smells`.
+
 ## What's inside
 
 ```
@@ -52,6 +92,14 @@ skills/x-men-tester/
   SKILL.md                    # mutation-testing workflow, triage rules and report format
   references/tools.md         # per-ecosystem mutation tools: commands, scoping, result files
   references/operators.md     # mutation operator catalog and how to spot equivalent mutants
+skills/test-smells/
+  SKILL.md                    # review workflow, severity and report format
+  references/smells.md        # every smell and cause: signals in code, when NOT to flag, remedy
+  references/patterns.md      # remedy patterns and test-automation principles
+skills/test-evaluator/
+  SKILL.md                    # coverage + five-criteria evaluation workflow, break probes, scorecard format
+  references/rubric.md        # what each criterion checks and what earns Strong/Adequate/Weak/Failing
+  references/coverage-tools.md# branch-coverage commands per ecosystem and how to read their output
 evals/                        # eval cases for `claude plugin eval`
 ```
 
@@ -63,7 +111,7 @@ claude plugin eval .
 
 ## Credits
 
-Tip titles are from *The Pragmatic Programmer, 20th Anniversary Edition* by David Thomas and Andrew Hunt, as published at <https://pragprog.com/tips/>. The code-review interpretations are this project's own. This project is not affiliated with the authors or publisher.
+Tip titles are from *The Pragmatic Programmer, 20th Anniversary Edition* by David Thomas and Andrew Hunt, as published at <https://pragprog.com/tips/>. The code-review interpretations are this project's own. Test smell and pattern names are from *xUnit Test Patterns: Refactoring Test Code* by Gerard Meszaros (Addison-Wesley, 2007); the detection signals and explanations are this project's own. This project is not affiliated with any of these authors or publishers.
 
 ## License
 

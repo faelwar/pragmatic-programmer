@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-xunit-test-smells
+expected_outcome: |
+  A severity-ranked test-smell report on tests/test_invoice.py that names xUnit Test Patterns smells with their causes: the Neverfail Test (assertion inside try/except AssertionError) rated Critical, the Test Hook in billing/invoice.py (TESTING env var), Conditional Verification Logic, Mystery Guest (expected totals in tests/data/orders.json), Sensitive Equality (comparing str(invoice)), Interacting Tests through the module-level LEDGER, a Nondeterministic Test using the real clock, and the Lost Test skipped without a reason, while not flagging the clean test_tax_is_added_to_subtotal test.
+context:
+  scaffold_script: place-files.sh
