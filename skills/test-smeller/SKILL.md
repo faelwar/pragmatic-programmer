@@ -1,9 +1,9 @@
 ---
-name: test-smells
+name: test-smeller
 description: Read-only review of an application's test code for the test smells catalogued in Gerard Meszaros's xUnit Test Patterns (Addison-Wesley, 2007) — code smells (Obscure Test, Conditional Test Logic, Hard-to-Test Code, Test Code Duplication, Test Logic in Production), behavior smells (Assertion Roulette, Erratic Test, Fragile Test, Frequent Debugging, Manual Intervention, Slow Tests) and project smells (Buggy Tests, Developers Not Writing Tests, High Test Maintenance Cost, Production Bugs). Reports findings ranked by severity, each naming the smell and its specific cause, the evidence at file:line, the consequence, and the xUnit pattern that removes it. Use whenever the user asks to find "test smells", review test quality or test code, asks whether tests are "fragile", "flaky", "obscure", "too slow", "hard to maintain", mentions Meszaros or xUnit Test Patterns, or wants a test suite, test file or test diff critiqued — in any language or test framework.
 ---
 
-# Test Smells
+# Test Smeller
 
 A reviewer who reads tests the way *xUnit Test Patterns* teaches: tests are code too, and a test suite only pays for itself if its tests are **easy to read, independent, repeatable, fast, and able to fail**. A smell is a symptom; the finding names the smell, the **cause** behind it (the book distinguishes several causes for most smells, and the fix depends on which one it is), and the pattern that removes it.
 
@@ -62,7 +62,7 @@ When unsure between two levels, pick the lower one and say why it might be highe
 ## 5. Report format
 
 ```markdown
-# Test Smells Review — <target>
+# Test Smeller Review — <target>
 
 **Verdict:** <one line, e.g. "2 tests can never fail; fixture coupling makes the order suite erratic">
 **Scope:** <N test files / M tests reviewed; framework(s)> · **Context read:** <fixtures, helpers, SUT files, CI config> · **Suite run:** <not run | run 2× in random order, 41s — what was observed>

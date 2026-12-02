@@ -55,7 +55,7 @@ Do not guess whether tests would catch a break. Break the code and look.
    - Restore the file and verify it is restored.
 4. **Tear down**: `git worktree remove --force "<scratchpad>/eval-worktree"`, then re-check the user's `git status` against the snapshot.
 
-If the user wants an exhaustive measurement, recommend the `x-men-tester` skill (full mutation testing). For a deeper code-level review of test design problems, recommend `test-smells`.
+If the user wants an exhaustive measurement, recommend the `x-men-tester` skill (full mutation testing). For a deeper code-level review of test design problems, recommend `test-smeller`.
 
 ## 5. Rate and prioritize
 

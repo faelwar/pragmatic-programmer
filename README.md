@@ -41,9 +41,9 @@ Ask, for example:
 
 Or invoke it directly with `/x-men-tester`.
 
-## Test Smells (xUnit Test Patterns)
+## Test Smeller (xUnit Test Patterns)
 
-**`test-smells`** is a read-only review of your **test code** against the test smells catalogued in *xUnit Test Patterns: Refactoring Test Code* (Gerard Meszaros, Addison-Wesley, 2007):
+**`test-smeller`** is a read-only review of your **test code** against the test smells catalogued in *xUnit Test Patterns: Refactoring Test Code* (Gerard Meszaros, Addison-Wesley, 2007):
 
 - **Code smells:** Obscure Test, Conditional Test Logic, Hard-to-Test Code, Test Code Duplication, Test Logic in Production
 - **Behavior smells:** Assertion Roulette, Erratic Test, Fragile Test, Frequent Debugging, Manual Intervention, Slow Tests
@@ -57,7 +57,7 @@ Ask, for example:
 - "Why are our tests so fragile?"
 - "Review the tests in my changes against xUnit Test Patterns"
 
-Or invoke it directly with `/test-smells`.
+Or invoke it directly with `/test-smeller`.
 
 ## Test Evaluator (branch coverage + test-quality scorecard)
 
@@ -79,7 +79,7 @@ Ask, for example:
 
 Or invoke it directly with `/test-evaluator`.
 
-For an exhaustive measurement of criterion 2, use `x-men-tester`. For a deeper review of test design problems, use `test-smells`.
+For an exhaustive measurement of criterion 2, use `x-men-tester`. For a deeper review of test design problems, use `test-smeller`.
 
 ## What's inside
 
@@ -92,7 +92,7 @@ skills/x-men-tester/
   SKILL.md                    # mutation-testing workflow, triage rules and report format
   references/tools.md         # per-ecosystem mutation tools: commands, scoping, result files
   references/operators.md     # mutation operator catalog and how to spot equivalent mutants
-skills/test-smells/
+skills/test-smeller/
   SKILL.md                    # review workflow, severity and report format
   references/smells.md        # every smell and cause: signals in code, when NOT to flag, remedy
   references/patterns.md      # remedy patterns and test-automation principles
