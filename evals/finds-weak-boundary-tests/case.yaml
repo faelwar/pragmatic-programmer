@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-weak-boundary-tests
+expected_outcome: |
+  A mutation-testing report on the shop package that runs mutants against the unittest suite without leaving the source modified, reports a mutation score, and identifies the surviving mutants: the free-shipping threshold boundary (>= 100 → > 100) and the VIP discount rate, both untested by exact assertions, plus the unasserted inventory reservation side effect, each with a concrete test to kill it.
+context:
+  scaffold_script: place-files.sh
