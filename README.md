@@ -41,6 +41,24 @@ Ask, for example:
 
 Or invoke it directly with `/x-men-tester`.
 
+## Test Smells (xUnit Test Patterns)
+
+**`test-smells`** is a read-only review of your **test code** against the test smells catalogued in *xUnit Test Patterns: Refactoring Test Code* (Gerard Meszaros, Addison-Wesley, 2007):
+
+- **Code smells:** Obscure Test, Conditional Test Logic, Hard-to-Test Code, Test Code Duplication, Test Logic in Production
+- **Behavior smells:** Assertion Roulette, Erratic Test, Fragile Test, Frequent Debugging, Manual Intervention, Slow Tests
+- **Project smells:** Buggy Tests, Developers Not Writing Tests, High Test Maintenance Cost, Production Bugs
+
+Each finding names the smell **and its cause** (e.g. *Obscure Test — Mystery Guest*, *Erratic Test — Interacting Tests*), because the fix depends on the cause. Findings are ranked Critical to Low, with a `file:line`, the consequence, and the book's pattern that removes the smell (Fresh Fixture, Creation Method, Custom Assertion, Humble Object, …). Behavior smells are inferred from the code. When running the suite is cheap, it can also run it twice in random order and time it, to confirm them.
+
+Ask, for example:
+
+- "Find test smells in `tests/billing`"
+- "Why are our tests so fragile?"
+- "Review the tests in my changes against xUnit Test Patterns"
+
+Or invoke it directly with `/test-smells`.
+
 ## What's inside
 
 ```
@@ -52,6 +70,10 @@ skills/x-men-tester/
   SKILL.md                    # mutation-testing workflow, triage rules and report format
   references/tools.md         # per-ecosystem mutation tools: commands, scoping, result files
   references/operators.md     # mutation operator catalog and how to spot equivalent mutants
+skills/test-smells/
+  SKILL.md                    # review workflow, severity and report format
+  references/smells.md        # every smell and cause: signals in code, when NOT to flag, remedy
+  references/patterns.md      # remedy patterns and test-automation principles
 evals/                        # eval cases for `claude plugin eval`
 ```
 
@@ -63,7 +85,7 @@ claude plugin eval .
 
 ## Credits
 
-Tip titles are from *The Pragmatic Programmer, 20th Anniversary Edition* by David Thomas and Andrew Hunt, as published at <https://pragprog.com/tips/>. The code-review interpretations are this project's own. This project is not affiliated with the authors or publisher.
+Tip titles are from *The Pragmatic Programmer, 20th Anniversary Edition* by David Thomas and Andrew Hunt, as published at <https://pragprog.com/tips/>. The code-review interpretations are this project's own. Test smell and pattern names are from *xUnit Test Patterns: Refactoring Test Code* by Gerard Meszaros (Addison-Wesley, 2007); the detection signals and explanations are this project's own. This project is not affiliated with any of these authors or publishers.
 
 ## License
 
