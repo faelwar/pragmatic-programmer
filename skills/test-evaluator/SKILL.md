@@ -9,7 +9,7 @@ Coverage tells you **where** the tests go. The five criteria tell you **whether 
 
 ## Ground rules
 
-- **Never leave the user's code modified.** Snapshot `git status --porcelain` before starting and confirm it is identical at the end. Deliberate breakages (§4) happen only in an isolated copy.
+- **Never leave the user's code modified.** Snapshot `git status --porcelain` before starting and confirm it is identical at the end. If git is unavailable (not a repo, or the binary can't run), record SHA-256 checksums of every file in scope instead (`shasum -a 256`, `sha256sum`, or a short script) and compare them at the end. Deliberate breakages (§4) happen only in an isolated copy.
 - **Do not change manifests, lockfiles or test config without asking.** Run coverage tools ephemerally where possible (`references/coverage-tools.md`). If branch coverage needs a config change, ask, or fall back to the static branch inventory.
 - **Do not edit tests or source.** Recommend fixes; write them only if asked afterwards.
 - **A green baseline comes first.** If tests fail before you touch anything, report which, then evaluate the rest and say so.
@@ -47,13 +47,13 @@ Read `references/rubric.md` at the start of every evaluation. It defines what to
 
 Do not guess whether tests would catch a break. Break the code and look.
 
-1. **Isolate.** `git worktree add --detach "<scratchpad>/eval-worktree" HEAD`, and copy in any uncommitted target files. Symlink dependency dirs (`node_modules`, `.venv`, `vendor`) rather than reinstalling. Confirm the baseline is green in the copy.
+1. **Isolate.** `git worktree add --detach "<scratchpad>/eval-worktree" HEAD`, and copy in any uncommitted target files. Without git, `cp -R` the project (excluding dependency and build dirs) into the scratchpad. Symlink dependency dirs (`node_modules`, `.venv`, `vendor`) rather than reinstalling. Confirm the baseline is green in the copy.
 2. **Pick 4–10 probe sites** covering the most important behaviors in scope: a core calculation, a boundary comparison, a guard or validation, an error branch, a side effect (save, send, publish), and a returned value. Prefer **covered** code: a break in uncovered code is already known to be missed.
 3. **For each probe**, apply one realistic break (flip a comparison, return a wrong value, delete a guard or side-effect call, change a constant). Run the relevant tests with a timeout of about 3× baseline, then record:
    - **Caught?** Which test(s) failed. If none failed, record it as **missed**.
    - **Message clarity**: quote the first failure line. It is **clear** if it names the behavior or shows expected versus actual in domain terms (`expected total 90, got 100`, a test named `applies_discount_at_exactly_100`). It is **unclear** if it says only `false is not true`, `AssertionError`, `expected undefined to be truthy`, or the failure comes from a crash in unrelated code, or a giant snapshot diff.
    - Restore the file and verify it is restored.
-4. **Tear down**: `git worktree remove --force "<scratchpad>/eval-worktree"`, then re-check the user's `git status` against the snapshot.
+4. **Tear down**: `git worktree remove --force "<scratchpad>/eval-worktree"` (or delete the copy), then compare the user's tree against the snapshot (git status or checksums).
 
 If the user wants an exhaustive measurement, recommend the `x-men-tester` skill (full mutation testing). For a deeper code-level review of test design problems, recommend `test-smeller`.
 
@@ -110,7 +110,7 @@ Production files with no tests: <list or "none">
 2. …
 
 ## Housekeeping
-- Working tree restored: <yes, git status identical to the pre-run snapshot>
+- Working tree restored: <yes, git status (or file checksums) identical to the pre-run snapshot>
 - Coverage artifacts: <where they were written (scratchpad), or removed>
 - Not evaluated / limitations: <sampled modules, tools that could not run, Timely without git history, …>
 ```

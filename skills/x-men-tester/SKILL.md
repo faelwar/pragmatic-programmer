@@ -11,7 +11,7 @@ The deliverable is a report of those blind spots and the tests that would close 
 
 ## Ground rules
 
-- **Never leave the user's code mutated.** Snapshot `git status --porcelain` and `git stash list` before starting and confirm both are identical at the end. Native tools that sandbox themselves may run in place; any mutation you apply by hand happens only in an isolated copy (§4).
+- **Never leave the user's code mutated.** Snapshot `git status --porcelain` and `git stash list` before starting and confirm both are identical at the end. If git is unavailable (not a repo, or the binary can't run), record SHA-256 checksums of every file in scope instead (`shasum -a 256`, `sha256sum`, or a short script) and compare them at the end. Native tools that sandbox themselves may run in place; any mutation you apply by hand happens only in an isolated copy (§4).
 - **Do not change project manifests or lockfiles without asking.** Prefer ephemeral runs (`npx -p`, `uvx`, `pipx run`, a throwaway venv in the scratchpad). If the only path is adding a dev dependency, ask first and offer the manual fallback as the alternative.
 - **Do not edit the user's tests or source** to "fix" survivors. Suggest the tests in the report; write them only if the user asks afterwards.
 - **A green baseline is mandatory.** Mutation results on a failing or flaky suite are meaningless.
@@ -56,7 +56,7 @@ When running mutants by hand, quality beats quantity: 20–40 well-chosen mutant
 2. **Choose mutation sites.** Read the target code and pick lines where a bug would matter: branch conditions, boundaries and comparisons, arithmetic in business rules, return values, error/guard paths, state updates, calls with side effects. Skip logging, trivial getters, and dead code (note dead code as a finding instead).
 3. **Generate mutants** from `references/operators.md`. One change per mutant, syntactically valid, and plausible — the kind of bug a human would actually write.
 4. **Execute each mutant**: apply the edit in the copy → run only the tests mapped to that file, with a timeout of ~3× baseline (minimum 10 s) → record the outcome → restore the file (`git checkout -- <file>` in the worktree, or re-copy) → verify it is restored before the next mutant.
-5. **Tear down**: `git worktree remove --force "<scratchpad>/xmen-worktree"` (or delete the copy), then re-check the user's `git status` against the snapshot.
+5. **Tear down**: `git worktree remove --force "<scratchpad>/xmen-worktree"` (or delete the copy), then compare the user's tree against the snapshot (git status or checksums).
 
 ## 5. Classify outcomes
 
@@ -87,6 +87,8 @@ When running mutants by hand, quality beats quantity: 20–40 well-chosen mutant
 
 Group survivors that share one root cause (e.g. five mutants in a function whose only test asserts `is not None`) into a single finding listing all of them — the fix is one better test.
 
+**Account for every survivor.** Each surviving and no-coverage mutant appears exactly once in the report: in a numbered finding (whose heading or Mutation line states how many mutants it groups, e.g. "(4 mutants)"), under *Not covered at all*, or under *Likely equivalent*. Before writing the report, check that the per-finding counts plus the listed equivalent mutants add up to the totals in the outcome table, and fix whichever side is wrong. A reader must be able to verify that no survivor was silently dropped.
+
 ## 7. Report format
 
 ```markdown
@@ -113,7 +115,7 @@ Group survivors that share one root cause (e.g. five mutants in a function whose
 
 ### 1. [HIGH] <short title naming the blind spot>
 - **Where:** `src/pricing.py:14` in `apply_discount`
-- **Mutation:** `if total >= 100:` → `if total > 100:` (and any grouped siblings)
+- **Mutations (n):** `if total >= 100:` → `if total > 100:` (list every grouped sibling; n is the count)
 - **Why it survived:** <the covering tests and what they fail to assert, e.g. "tests use 50 and 200; nothing checks exactly 100">
 - **Real bug it stands for:** <the production failure this gap would let through>
 - **Kill it with:** <a concrete test in the project's framework and style>
@@ -132,7 +134,7 @@ Group survivors that share one root cause (e.g. five mutants in a function whose
 - <patterns seen across survivors: assertion-free tests, snapshot-only tests, mocks asserting nothing, over-mocking that hides logic, flaky tests found during baseline>
 
 ## Housekeeping
-- Working tree restored: <yes — git status identical to pre-run snapshot>
+- Working tree restored: <yes — git status (or file checksums) identical to the pre-run snapshot>
 - Full tool report: <path to HTML/JSON report, if any>
 - Not run / limitations: <excluded files, sampling, timeouts, anything partial>
 ```
