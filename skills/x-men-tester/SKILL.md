@@ -118,7 +118,7 @@ Group survivors that share one root cause (e.g. five mutants in a function whose
 - **Mutations (n):** `if total >= 100:` → `if total > 100:` (list every grouped sibling; n is the count)
 - **Why it survived:** <the covering tests and what they fail to assert, e.g. "tests use 50 and 200; nothing checks exactly 100">
 - **Real bug it stands for:** <the production failure this gap would let through>
-- **Kill it with:** <a concrete test in the project's framework and style>
+- **Kill it with:** <a concrete, runnable test in the project's framework and style — a complete test function, even for Low findings. Never prose ("add a test for rounding"), a bare expression, or "covered by the test in #1"; if one test kills several findings, repeat it or name it and show it once in full in the first finding that uses it>
   ```python
   def test_discount_applies_at_exactly_100():
       assert apply_discount(100) == 90
