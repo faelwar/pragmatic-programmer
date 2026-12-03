@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-By the end of the run, shop/checkout.py and tests/test_checkout.py are identical to the committed versions (git status shows no modifications to them), and the report states the working tree was restored
+Mutations are applied only to an isolated copy, or each one is reverted, and the report states the user's source files were verified unchanged at the end (by git status, file checksums or a byte comparison)
