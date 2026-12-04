@@ -9,7 +9,7 @@
     {
       "name": "pragmatic-programmer",
       "source": "./",
-      "description": "Design-quality code review grounded in classic engineering principles and The Pragmatic Programmer's 100 tips, plus test-quality skills: mutation testing (x-men-tester), xUnit test smells (test-smeller), and a branch-coverage scorecard (test-evaluator)."
+      "description": "Design-quality code review grounded in classic engineering principles and The Pragmatic Programmer's 100 tips, plus test-quality skills: mutation testing (x-men-tester), xUnit test smells (test-smeller), and a branch-coverage scorecard (test-evaluator), plus full-review to run them all and merge the results."
     }
   ]
 }

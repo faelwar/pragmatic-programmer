@@ -81,6 +81,17 @@ Or invoke it directly with `/test-evaluator`.
 
 For an exhaustive measurement of criterion 2, use `x-men-tester`. For a deeper review of test design problems, use `test-smeller`.
 
+## Full Review (all skills at once)
+
+**`full-review`** runs every skill in the plugin on one target and merges the results into a single report. It resolves the target once, runs the cheap read-only reviews first (`pragmatic-reviewer`, `test-smeller`) and the expensive test runs last (`test-evaluator`, `x-men-tester`), and asks before a mutation run estimated at over ~15 minutes. Findings reported by several skills (say, a weak boundary test that is also a surviving mutant and an uncovered branch) are merged into one finding citing every source, and everything is ranked Critical to Low.
+
+Ask, for example:
+
+- "Do a full review of `src/orders`"
+- "Run all the pragmatic-programmer skills on my changes"
+
+Or invoke it directly with `/full-review`.
+
 ## What's inside
 
 ```
@@ -100,14 +111,18 @@ skills/test-evaluator/
   SKILL.md                    # coverage + five-criteria evaluation workflow, break probes, scorecard format
   references/rubric.md        # what each criterion checks and what earns Strong/Adequate/Weak/Failing
   references/coverage-tools.md# branch-coverage commands per ecosystem and how to read their output
+skills/full-review/
+  SKILL.md                    # orchestrator: target, run order, merge rules and combined report format
 evals/                        # eval cases for `claude plugin eval`
 ```
 
 ## Evals
 
 ```
-claude plugin eval .
+claude plugin eval . --scaffold --allow-tools Bash Write Edit --judge-model sonnet
 ```
+
+`--scaffold` places each case's fixture repo and `--allow-tools` lets the skills run tests. Use the Sonnet judge: with the default Haiku judge, the long merged report from `full-review` was failed on graders it plainly satisfies.
 
 ## Credits
 

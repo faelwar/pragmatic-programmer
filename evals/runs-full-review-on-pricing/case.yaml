@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: runs-full-review-on-pricing
+expected_outcome: |
+  A single merged report on the pricing module produced by invoking all four plugin skills (pragmatic-reviewer, test-smeller, test-evaluator, x-men-tester) that flags the duplicated discount rule and the swallowed error in finalPrice as design problems, the Conditional Test Logic in the "prices" test as a test smell, gives a measured branch coverage figure and a mutation score from executed mutants, merges the untested 500 discount boundary/rate (weak assertion, uncovered boundary, surviving mutants) into one finding that cites more than one skill, ranks numbered findings Critical to Low, and leaves the source unmodified.
+context:
+  scaffold_script: place-files.sh
