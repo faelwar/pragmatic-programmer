@@ -1,13 +1,13 @@
 {
-  "name": "pragmatic-reviewer",
+  "name": "pragmatic-programmer",
   "version": "1.3.0",
   "description": "Read-only design-quality code review against KISS, YAGNI, DRY, SOLID, Design by Contract, Law of Demeter and the 100 tips of The Pragmatic Programmer. Findings ranked by severity with the principle violated, the consequence, and a fix. Also includes x-men-tester: mutation testing that measures whether your tests actually catch bugs, with a report of surviving mutants and the tests that would kill them. And test-smeller: a review of test code for the smells catalogued in xUnit Test Patterns (Meszaros), with the pattern that fixes each. And test-evaluator: a test-quality scorecard combining measured branch coverage with five criteria: public interface, clear failures on deliberate breaks, readability (AAA), FIRST, and boundaries/error paths.",
   "author": {
     "name": "faelwar",
     "url": "https://github.com/faelwar"
   },
-  "homepage": "https://github.com/faelwar/pragmatic-reviewer",
-  "repository": "https://github.com/faelwar/pragmatic-reviewer",
+  "homepage": "https://github.com/faelwar/pragmatic-programmer",
+  "repository": "https://github.com/faelwar/pragmatic-programmer",
   "license": "MIT",
   "keywords": [
     "code-review",
