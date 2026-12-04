@@ -1,4 +1,4 @@
-# Pragmatic Reviewer
+# Pragmatic Programmer
 
 A Claude Code plugin for **read-only, design-quality code review**. It critiques a diff, PR, branch, file or module against classic engineering standards — KISS, YAGNI, DRY, SOLID, Design by Contract, Law of Demeter, orthogonality, fail-fast — and the 100 tips of *The Pragmatic Programmer* (20th Anniversary Edition).
 
@@ -10,7 +10,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add faelwar/pragmatic-programmer
-/plugin install pragmatic-reviewer@pragmatic-reviewer
+/plugin install pragmatic-programmer@pragmatic-programmer
 ```
 
 ## Usage
