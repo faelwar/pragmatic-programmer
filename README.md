@@ -119,8 +119,10 @@ evals/                        # eval cases for `claude plugin eval`
 ## Evals
 
 ```
-claude plugin eval .
+claude plugin eval . --scaffold --allow-tools Bash Write Edit --judge-model sonnet
 ```
+
+`--scaffold` places each case's fixture repo and `--allow-tools` lets the skills run tests. Use the Sonnet judge: with the default Haiku judge, the long merged report from `full-review` was failed on graders it plainly satisfies.
 
 ## Credits
 
