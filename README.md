@@ -9,7 +9,7 @@ Every finding is ranked **Critical / High / Medium / Low** and cites the princip
 In Claude Code:
 
 ```
-/plugin marketplace add faelwar/pragmatic-reviewer
+/plugin marketplace add faelwar/pragmatic-programmer
 /plugin install pragmatic-reviewer@pragmatic-reviewer
 ```
 
