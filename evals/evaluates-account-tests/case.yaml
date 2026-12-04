@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: evaluates-account-tests
+expected_outcome: |
+  A test evaluation of the account module that measures branch coverage by actually running Node's test runner with coverage, lists the untested branches as behaviors (withdraw rejecting non-positive amounts and amounts above the balance; fee below 1000), executes deliberate-break probes in an isolated copy and reports which were missed and which failure messages are unclear, and rates all five criteria: internals coupling via _balance/_history, unclear boolean assertion messages, the multi-step "works" test lacking Arrange/Act/Assert, FIRST problems (shared module-level account breaks isolation, real 1.5s sleep breaks speed), and missing boundary/error-path tests, leaving the source unmodified.
+context:
+  scaffold_script: place-files.sh
